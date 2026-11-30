@@ -5,7 +5,7 @@ short answers. It uses the Telegram API and needs no phone nearby.
 
 - sign-in with a QR code on the watch
 - private chats and groups, with photos
-- ready answers, or handwriting
+- ready answers, or a keyboard
 - replies to a chosen message
 - English and Polish
 
@@ -13,7 +13,9 @@ There are no channels, secret chats or calls, and no notifications while the app
 
 ## Requirements
 
-- AsteroidOS on a watch with a network connection.
+- AsteroidOS with Qt 6, on a watch with a network connection.
+- For writing, [asteroid-glide](https://github.com/NoszonyLab/asteroid-glide). The handwriting of AsteroidOS
+  has no recognizer in Qt 6; ready answers work without a keyboard.
 - About 35 MB of free space, and 50 MB of memory while it runs, of which 28 MB are private.
 
 ## Install
@@ -29,6 +31,11 @@ opkg install libtdjson*.ipk libqrencode4_*.ipk perigramd_*.ipk asteroid-perigram
 1. Open **Perigram** on the watch.
 2. In Telegram on the phone, open **Settings**, **Devices**, **Link Desktop Device**.
 3. Tap the watch and scan the code.
+
+## Use
+
+Open a chat and tap the arrow at the bottom to answer. Hold a message to reply to it. A written message is
+sent by the paper plane, after the keyboard is closed.
 
 To sign out, hold the last row of the chat list, or end the session in Telegram on the phone.
 
