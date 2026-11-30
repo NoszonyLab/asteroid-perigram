@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Categories=Applications;
+Exec=asteroid-perigram
+Icon=ios-paper-plane
+X-Asteroid-Center-Color=#3A5A9D
+X-Asteroid-Outer-Color=#050C1C

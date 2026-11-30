@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.asteroidos.Perigram
+Exec=/usr/bin/perigramd
+SystemdService=perigramd.service

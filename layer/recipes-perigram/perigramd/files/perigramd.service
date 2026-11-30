@@ -1,0 +1,11 @@
+[Unit]
+Description=Telegram client
+ConditionUser=!root
+
+[Service]
+Type=dbus
+BusName=org.asteroidos.Perigram
+ExecStart=/usr/bin/perigramd
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
