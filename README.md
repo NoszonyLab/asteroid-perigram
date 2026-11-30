@@ -20,7 +20,7 @@ There are no channels, secret chats or calls, and no notifications while the app
 - AsteroidOS with Qt 6, on a watch with a network connection.
 - For writing, [asteroid-glide](https://github.com/NoszonyLab/asteroid-glide). The handwriting of AsteroidOS
   has no recognizer in Qt 6; ready answers work without a keyboard.
-- About 35 MB of free space, and 50 MB of memory while it runs, of which 28 MB are private.
+- About 35 MB of free space, and 57 MB of memory while it runs.
 
 ## Install
 
