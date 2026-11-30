@@ -33,15 +33,19 @@ fi
 
 # The app
 sdk_cmake app "$sdk_work/app" "$sdk_work/root-app"
+sdk_text "$sdk_work/root-app" asteroid-perigram COPYING
 sdk_ipk $packages/asteroid-perigram "$sdk_work/root-app" "$version" "$out"
 
 # The libraries: what the daemon is built with, and of that what is in the packages
 dev=$sdk_work/dev/usr
-sdk_git https://github.com/fukuchi/libqrencode.git 715e29fd4cd71b6e452ae0f4e36d917b43122ce8 "$sdk_work/qrencode"
+qrencode=715e29fd4cd71b6e452ae0f4e36d917b43122ce8
+sdk_git https://github.com/fukuchi/libqrencode.git $qrencode "$sdk_work/qrencode"
 sdk_cmake "$sdk_work/qrencode" "$sdk_work/build-qrencode" "$sdk_work/dev" \
     -DBUILD_SHARED_LIBS=ON -DWITH_TOOLS=NO -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 install -d "$sdk_work/root-qrencode/usr/lib"
 cp -P "$dev"/lib/libqrencode.so.* "$sdk_work/root-qrencode/usr/lib/"
+echo "https://github.com/fukuchi/libqrencode, commit $qrencode" > "$sdk_work/source.txt"
+sdk_text "$sdk_work/root-qrencode" libqrencode4 "$sdk_work/qrencode/COPYING" "$sdk_work/source.txt"
 sdk_ipk $packages/libqrencode4 "$sdk_work/root-qrencode" "$version" "$out"
 
 cmake -S "$td/source" -B "$td/build" -G Ninja -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_PREFIX=/usr \
@@ -52,6 +56,9 @@ install -Dm 644 -t "$dev/include/td/telegram" "$td"/source/td/telegram/td_{json_
 cp -P "$td"/build/libtdjson.so* "$dev/lib/"
 install -d "$sdk_work/root-tdlib/usr/lib"
 cp -P "$td"/build/libtdjson.so.* "$sdk_work/root-tdlib/usr/lib/"
+# TDLib and SQLite with SQLCipher in it
+cp "$td/source/sqlite/sqlite/LICENSE" "$sdk_work/LICENSE.sqlcipher"
+sdk_text "$sdk_work/root-tdlib" libtdjson1.8.71 "$td/source/LICENSE_1_0.txt" "$sdk_work/LICENSE.sqlcipher"
 sdk_ipk $packages/libtdjson1.8.71 "$sdk_work/root-tdlib" "$version" "$out"
 
 # The daemon
@@ -61,4 +68,5 @@ sdk_cmake daemon "$sdk_work/daemon" "$root" -DPERIGRAM_API_HEADER="$api" \
     -DQRENCODE="$dev/lib/libqrencode.so" -DQRENCODE_INCLUDE="$dev/include"
 install -Dm 644 -t "$root/usr/lib/systemd/user" $files/perigramd.service
 install -Dm 644 -t "$root/usr/share/dbus-1/services" $files/org.asteroidos.Perigram.service
+sdk_text "$root" perigramd COPYING
 sdk_ipk $packages/perigramd "$root" "$version" "$out"
