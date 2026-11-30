@@ -3,6 +3,10 @@
 An unofficial Telegram client for [AsteroidOS](https://asteroidos.org) watches, made for reading and
 short answers. It uses the Telegram API and needs no phone nearby.
 
+| Chats | Messages | Answers |
+|---|---|---|
+| ![List of chats](docs/chats.png) | ![A group with a photo](docs/chat.png) | ![Ready answers](docs/reply.png) |
+
 - sign-in with a QR code on the watch
 - private chats and groups, with photos
 - ready answers, or a keyboard
