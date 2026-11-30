@@ -1,0 +1,11 @@
+Package: libtdjson1.8.71
+Version: 1.8.71+git0+fb93d53452-r1
+Description: Telegram Database library
+Section: base
+Priority: optional
+Maintainer: NoszonyLab <https://github.com/NoszonyLab>
+License: BSL-1.0
+Architecture: armv7vehf-neon
+Homepage: https://core.telegram.org/tdlib
+Depends: libc6 (>= 2.42), libcrypto3, libgcc1, libssl3, libstdc++6, libz1
+Provides: tdlib

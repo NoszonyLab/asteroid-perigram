@@ -1,0 +1,11 @@
+Package: libqrencode4
+Version: 4.1.1-r1
+Description: C library for encoding data in a QR Code symbol
+Section: libs
+Priority: optional
+Maintainer: NoszonyLab <https://github.com/NoszonyLab>
+License: LGPL-2.1-only
+Architecture: armv7vehf-neon
+Homepage: https://fukuchi.org/works/qrencode/
+Depends: libc6 (>= 2.42)
+Provides: qrencode

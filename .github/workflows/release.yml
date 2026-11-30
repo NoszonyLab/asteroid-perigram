@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    # Has the API id and hash, and only for main and the tags.
+    environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'release' || '' }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The API id and hash are for commits of main only.
+      - name: Look where the commit is
+        id: commit
+        run: |
+          case $GITHUB_REF in
+          refs/heads/main) release=true ;;
+          refs/tags/*) git merge-base --is-ancestor HEAD origin/main; release=true ;;
+          *) release=false ;;
+          esac
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
+      - name: Install the SDK
+        uses: NoszonyLab/asteroid-charge-control/.github/actions/sdk@dc8c212987031fd7b54f62a140dfee3ec5672a0b
+
+      - name: Install what TDLib needs
+        run: sudo apt-get install -y --no-install-recommends gperf libssl-dev ninja-build zlib1g-dev
+
+      - name: Build with a made-up API id
+        if: steps.commit.outputs.release != 'true'
+        run: .github/package.sh "$RUNNER_TEMP/ipk"
+
+      - name: Write the API id and hash
+        if: steps.commit.outputs.release == 'true'
+        env:
+          API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          umask 077
+          # Without a word about what they are.
+          if ! [[ $API_ID =~ ^[0-9]+$ && $API_HASH =~ ^[0-9a-f]{32}$ ]]; then
+            echo "::error::TELEGRAM_API_ID or TELEGRAM_API_HASH is missing or malformed."
+            exit 1
+          fi
+          printf '#define TELEGRAM_API_ID %s\n#define TELEGRAM_API_HASH "%s"\n' "$API_ID" "$API_HASH" > "$RUNNER_TEMP/api.h"
+
+      - name: Build
+        if: steps.commit.outputs.release == 'true'
+        run: .github/package.sh "$RUNNER_TEMP/ipk" "$RUNNER_TEMP/api.h"
+
+      - name: Upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.commit.outputs.release == 'true' && 'ipk' || 'ipk-without-api-id' }}
+          path: ${{ runner.temp }}/ipk/*.ipk
+          if-no-files-found: error
