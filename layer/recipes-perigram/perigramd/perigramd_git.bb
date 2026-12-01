@@ -8,7 +8,7 @@ SRC_URI = "${PERIGRAM_SRC_URI} \
            file://org.asteroidos.Perigram.service \
 "
 SRCREV = "${AUTOREV}"
-PV = "0.1.0+git"
+PV = "0.1.1+git"
 
 inherit qt6-cmake
 

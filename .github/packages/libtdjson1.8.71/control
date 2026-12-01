@@ -1,5 +1,5 @@
 Package: libtdjson1.8.71
-Version: 1.8.71+git0+fb93d53452-r1
+Version: 1.8.71+git0+fb93d53452-r2
 Description: Telegram Database library
 Section: base
 Priority: optional

@@ -1,5 +1,5 @@
 Package: libqrencode4
-Version: 4.1.1-r1
+Version: 4.1.1-r2
 Description: C library for encoding data in a QR Code symbol
 Section: libs
 Priority: optional
